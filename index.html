@@ -66,12 +66,26 @@
     }
     .editorial-link:hover::after { transform: scaleX(0.4); }
 
-    /* ---- Sprachwähler (portiert aus React-Komponente language-selector-dropdown.tsx) ---- */
-    @keyframes langFadeIn {
-      from { opacity: 0; transform: translateY(-2px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ---- Sprachwähler & Mobile-Menü: Transitions statt Keyframes (interruptible), inkl. Exit-Animation ---- */
+    #lang-menu {
+      transform-origin: top right;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+      transition: opacity 120ms ease-out, transform 120ms ease-out;
     }
-    #lang-menu:not(.hidden) { animation: langFadeIn 0.15s ease-out; }
+    #lang-menu.is-open { opacity: 1; transform: translateY(0) scale(1); }
+
+    #mobile-menu {
+      transform-origin: top;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 200ms ease-out, transform 200ms ease-out;
+    }
+    #mobile-menu.is-open { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      #lang-menu, #mobile-menu { transition: opacity 0.01ms ease-out; transform: none; }
+    }
 
     /* ---- Slideshow: sanfte Überblendung alle 5 s (JS unten) ---- */
     .fade-slide {
@@ -93,8 +107,6 @@
     }
 
 
-    .about-photo { transition: transform 0.3s ease; }
-    .about-photo:hover { transform: scale(1.03); }
   </style>
   <!-- Strukturierte Daten: BedAndBreakfast -->
   <script type="application/ld+json">
@@ -138,11 +150,11 @@
         </a>
 
         <ul class="hidden xl:flex items-center gap-7 font-body text-[0.82rem] font-medium tracking-[0.08em] uppercase text-forest-950/80">
-          <li><a href="bed-and-breakfast.html" class="inline-block whitespace-nowrap origin-left transition-all duration-200 hover:scale-105 hover:text-forest-950">Bed &amp; breakfast</a></li>
-          <li><a href="kanu-kajak-sup.html" class="inline-block whitespace-nowrap origin-left transition-all duration-200 hover:scale-105 hover:text-forest-950">Kanot &amp; kajak</a></li>
-          <li><a href="sportfischen.html" class="inline-block whitespace-nowrap origin-left transition-all duration-200 hover:scale-105 hover:text-forest-950">Sportfiske</a></li>
-          <li><a href="aktivitaeten.html" class="inline-block whitespace-nowrap origin-left transition-all duration-200 hover:scale-105 hover:text-forest-950">Aktiviteter</a></li>
-          <li><a href="preisliste.html" class="inline-block whitespace-nowrap origin-left transition-all duration-200 hover:scale-105 hover:text-forest-950">Priser</a></li>
+          <li><a href="bed-and-breakfast.html" class="inline-block whitespace-nowrap origin-left transition-[transform,color] duration-200 ease-out hover:scale-105 hover:text-forest-950">Bed &amp; breakfast</a></li>
+          <li><a href="kanu-kajak-sup.html" class="inline-block whitespace-nowrap origin-left transition-[transform,color] duration-200 ease-out hover:scale-105 hover:text-forest-950">Kanot &amp; kajak</a></li>
+          <li><a href="sportfischen.html" class="inline-block whitespace-nowrap origin-left transition-[transform,color] duration-200 ease-out hover:scale-105 hover:text-forest-950">Sportfiske</a></li>
+          <li><a href="aktivitaeten.html" class="inline-block whitespace-nowrap origin-left transition-[transform,color] duration-200 ease-out hover:scale-105 hover:text-forest-950">Aktiviteter</a></li>
+          <li><a href="preisliste.html" class="inline-block whitespace-nowrap origin-left transition-[transform,color] duration-200 ease-out hover:scale-105 hover:text-forest-950">Priser</a></li>
         </ul>
 
         <div class="flex items-center gap-3 sm:gap-5">
@@ -265,6 +277,7 @@
     <!-- ============ HAUPTSEITEN-TEASER — editorial, alternierend, klickbar ============ -->
     <section class="bg-cream py-28 sm:py-36" aria-label="Våra erbjudanden">
       <div class="mx-auto max-w-7xl space-y-28 px-5 sm:px-8 sm:space-y-36">
+        <h2 class="sr-only">Våra erbjudanden</h2>
 
         <!-- 01 — Bed &amp; breakfast -->
         <a href="bed-and-breakfast.html" class="group grid grid-cols-1 items-center gap-12 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-8 focus-visible:ring-offset-cream lg:grid-cols-12" aria-label="Bed &amp; breakfast — Till bed &amp; breakfast">
@@ -280,13 +293,13 @@
                    onerror="this.remove()">
             </div>
           </div>
-          <div class="lg:col-span-5 lg:order-2 order-2" data-animate>
-            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/50">01 — Bed &amp; breakfast</p>
+          <div class="lg:col-span-5 lg:order-2 order-2 [animation-delay:80ms]" data-animate>
+            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/65">Bed &amp; breakfast</p>
             <h3 class="mt-5 font-display text-[clamp(1.5rem,1.1rem_+_2vw,2.25rem)] font-light leading-[1.15] text-forest-950 transition-colors duration-200 group-hover:text-accent">
               Anländ som <em class="font-normal italic">hemma</em>.
             </h3>
             <p class="mt-6 max-w-md font-body leading-relaxed text-forest-950/65">
-              Tio ombonade sovrum i det historiska huvudhuset med gästkök, kaminrum och svensk trädgård — er tillflyktsort som bjuder in till avkoppling, vila och lugn.
+              Tio ombonade sovrum i det historiska huvudhuset med gästkök, kaminrum och svensk trädgård. Er tillflyktsort som bjuder in till avkoppling, vila och lugn.
             </p>
             <span class="editorial-link mt-8 inline-block font-body text-sm font-semibold tracking-[0.06em] uppercase text-accent">
               Till bed &amp; breakfast
@@ -294,43 +307,9 @@
           </div>
         </a>
 
-        <!-- 02 — Kanoter, kajaker &amp; SUP -->
-        <a href="kanu-kajak-sup.html" class="group grid grid-cols-1 items-center gap-12 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-8 focus-visible:ring-offset-cream lg:grid-cols-12" aria-label="Kanoter, kajaker &amp; SUP — Upptäck uthyrningen">
-          <div class="relative overflow-hidden rounded-2xl lg:col-span-7 lg:order-2 order-1" data-animate>
-            <div class="relative aspect-[16/11] overflow-hidden bg-gradient-to-b from-forest-700 to-forest-950">
-              <svg class="absolute inset-x-0 bottom-0 h-1/2 w-full opacity-50" preserveAspectRatio="none" viewBox="0 0 400 200" aria-hidden="true">
-                <path fill="#0F2417" d="M0 200V120l20-14 16 22 20-36 18 28 14-18 22 32 20-46 20 34 16-22 22 38 18-30 20 42 22-52 20 38 16-24 22 34 20-42 18 30 16-20 22 40 18-34 20 44V200Z"/>
-              </svg>
-              <img src="assets/images/teaser-kayak.jpg"
-                   alt="Kajakpaddlare på spegelblank sjö mellan skogklädda öar"
-                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                   loading="lazy"
-                   onerror="this.remove()">
-            </div>
-          </div>
-          <div class="lg:col-span-5 lg:order-1 order-2" data-animate>
-            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/50">02 — Kanot, kajak &amp; SUP</p>
-            <h3 class="mt-5 font-display text-[clamp(1.5rem,1.1rem_+_2vw,2.25rem)] font-light leading-[1.15] text-forest-950 transition-colors duration-200 group-hover:text-accent">
-              Ljudlöst över <em class="font-normal italic">stilla</em> vatten.
-            </h3>
-            <p class="mt-6 max-w-md font-body leading-relaxed text-forest-950/65">
-              Kajaker, kanoter och SUP-brädor med komplett utrustning — direkt från bryggan ut på Åsunden och Björkern, för kvällsturer, dagsturer eller flerdagsturer.
-            </p>
-            <p class="mt-6 flex max-w-md items-start gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4 font-body text-sm leading-relaxed text-forest-950/80">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
-              </svg>
-              <span>Vi levererar också gärna utrustningen till andra sjöar i närheten.</span>
-            </p>
-            <span class="editorial-link mt-8 inline-block font-body text-sm font-semibold tracking-[0.06em] uppercase text-accent">
-              Upptäck uthyrningen
-            </span>
-          </div>
-        </a>
-
-        <!-- 03 — Sportfiske -->
+        <!-- 02 — Sportfiske -->
         <a href="sportfischen.html" class="group grid grid-cols-1 items-center gap-12 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-8 focus-visible:ring-offset-cream lg:grid-cols-12" aria-label="Sportfiske — Se båtar &amp; priser">
-          <div class="relative overflow-hidden rounded-2xl lg:col-span-7 lg:order-1 order-1" data-animate>
+          <div class="relative overflow-hidden rounded-2xl lg:col-span-7 lg:order-2 order-1" data-animate>
             <div class="relative aspect-[16/11] overflow-hidden bg-gradient-to-b from-forest-700 to-forest-950">
               <svg class="absolute inset-x-0 bottom-0 h-1/2 w-full opacity-50" preserveAspectRatio="none" viewBox="0 0 400 200" aria-hidden="true">
                 <path fill="#0F2417" d="M0 200V120l20-14 16 22 20-36 18 28 14-18 22 32 20-46 20 34 16-22 22 38 18-30 20 42 22-52 20 38 16-24 22 34 20-42 18 30 16-20 22 40 18-34 20 44V200Z"/>
@@ -342,13 +321,13 @@
                    onerror="this.remove()">
             </div>
           </div>
-          <div class="lg:col-span-5 lg:order-2 order-2" data-animate>
-            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/50">03 — Sportfiske</p>
+          <div class="lg:col-span-5 lg:order-1 order-2 [animation-delay:80ms]" data-animate>
+            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/65">Sportfiske</p>
             <h3 class="mt-5 font-display text-[clamp(1.5rem,1.1rem_+_2vw,2.25rem)] font-light leading-[1.15] text-forest-950 transition-colors duration-200 group-hover:text-accent">
               Er båt. Ert <em class="font-normal italic">vatten</em>.
             </h3>
             <p class="mt-6 max-w-md font-body leading-relaxed text-forest-950/65">
-              Fullt utrustade fiskebåtar i aluminium med 20 hk motor och Garmin-ekolod — på begäran med en erfaren guide som känner till de bästa ställena i närheten.
+              Fullt utrustade fiskebåtar i aluminium med 20 hk motor och Garmin-ekolod, på begäran med en erfaren guide som känner till de bästa ställena i närheten.
             </p>
             <p class="mt-6 flex max-w-md items-start gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4 font-body text-sm leading-relaxed text-forest-950/80">
               <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -362,33 +341,68 @@
           </div>
         </a>
 
-        <!-- 04 — Aktiviteter &amp; omgivning -->
-        <a href="aktivitaeten.html" class="group grid grid-cols-1 items-center gap-12 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-8 focus-visible:ring-offset-cream lg:grid-cols-12" aria-label="Aktiviteter &amp; omgivning — Upptäck aktiviteterna">
-          <div class="relative overflow-hidden rounded-2xl lg:col-span-7 lg:order-2 order-1" data-animate>
-            <div class="relative aspect-[16/11] overflow-hidden bg-gradient-to-b from-forest-700 to-forest-950">
-              <svg class="absolute inset-x-0 bottom-0 h-1/2 w-full opacity-50" preserveAspectRatio="none" viewBox="0 0 400 200" aria-hidden="true">
-                <path fill="#0F2417" d="M0 200V120l20-14 16 22 20-36 18 28 14-18 22 32 20-46 20 34 16-22 22 38 18-30 20 42 22-52 20 38 16-24 22 34 20-42 18 30 16-20 22 40 18-34 20 44V200Z"/>
-              </svg>
-              <img src="assets/images/teaser-wildlife.jpg"
-                   alt="Älg i skogsbrynet i skymningen i Östergötland"
-                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                   loading="lazy"
-                   onerror="this.remove()">
+        <!-- 03+04 — Kanot, kajak &amp; SUP och Aktiviteter (Zwillings-Kartenreihe, bricht das Zigzag-Muster) -->
+        <div class="grid grid-cols-1 gap-16 sm:grid-cols-2 sm:gap-10 lg:gap-14">
+          <a href="kanu-kajak-sup.html" class="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-8 focus-visible:ring-offset-cream" aria-label="Kanot, kajak &amp; SUP — Upptäck uthyrningen" data-animate>
+            <div class="relative overflow-hidden rounded-2xl">
+              <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-forest-700 to-forest-950">
+                <svg class="absolute inset-x-0 bottom-0 h-1/2 w-full opacity-50" preserveAspectRatio="none" viewBox="0 0 400 200" aria-hidden="true">
+                  <path fill="#0F2417" d="M0 200V120l20-14 16 22 20-36 18 28 14-18 22 32 20-46 20 34 16-22 22 38 18-30 20 42 22-52 20 38 16-24 22 34 20-42 18 30 16-20 22 40 18-34 20 44V200Z"/>
+                </svg>
+                <img src="assets/images/teaser-kayak.jpg"
+                     alt="Kajakpaddlare på spegelblank sjö mellan skogklädda öar"
+                     class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                     loading="lazy"
+                     onerror="this.remove()">
+              </div>
             </div>
-          </div>
-          <div class="lg:col-span-5 lg:order-1 order-2" data-animate>
-            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/50">04 — Aktiviteter &amp; omgivning</p>
-            <h3 class="mt-5 font-display text-[clamp(1.5rem,1.1rem_+_2vw,2.25rem)] font-light leading-[1.15] text-forest-950 transition-colors duration-200 group-hover:text-accent">
-              När skogen <em class="font-normal italic">vaknar</em>.
-            </h3>
-            <p class="mt-6 max-w-md font-body leading-relaxed text-forest-950/65">
-              Viltsafari i skymningen, vinter på naturisen och Östergötlands vackraste utflyktsmål — från öcaféet till skärgården.
-            </p>
-            <span class="editorial-link mt-8 inline-block font-body text-sm font-semibold tracking-[0.06em] uppercase text-accent">
-              Upptäck aktiviteterna
-            </span>
-          </div>
-        </a>
+            <div class="mt-6">
+              <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/65">Kanot, kajak &amp; SUP</p>
+              <h3 class="mt-4 font-display text-[clamp(1.4rem,1.05rem_+_1.6vw,1.9rem)] font-light leading-[1.15] text-forest-950 transition-colors duration-200 group-hover:text-accent">
+                Ljudlöst över <em class="font-normal italic">stilla</em> vatten.
+              </h3>
+              <p class="mt-4 font-body text-sm leading-relaxed text-forest-950/65">
+                Kajaker, kanoter och SUP-brädor med komplett utrustning, direkt från bryggan ut på Åsunden och Björkern, för kvällsturer, dagsturer eller flerdagsturer.
+              </p>
+              <p class="mt-4 flex items-start gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4 font-body text-sm leading-relaxed text-forest-950/80">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+                </svg>
+                <span>Vi levererar också gärna utrustningen till andra sjöar i närheten.</span>
+              </p>
+              <span class="editorial-link mt-6 inline-block font-body text-sm font-semibold tracking-[0.06em] uppercase text-accent">
+                Upptäck uthyrningen
+              </span>
+            </div>
+          </a>
+
+          <a href="aktivitaeten.html" class="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-8 focus-visible:ring-offset-cream [animation-delay:80ms]" aria-label="Aktiviteter &amp; omgivning — Upptäck aktiviteterna" data-animate>
+            <div class="relative overflow-hidden rounded-2xl">
+              <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-forest-700 to-forest-950">
+                <svg class="absolute inset-x-0 bottom-0 h-1/2 w-full opacity-50" preserveAspectRatio="none" viewBox="0 0 400 200" aria-hidden="true">
+                  <path fill="#0F2417" d="M0 200V120l20-14 16 22 20-36 18 28 14-18 22 32 20-46 20 34 16-22 22 38 18-30 20 42 22-52 20 38 16-24 22 34 20-42 18 30 16-20 22 40 18-34 20 44V200Z"/>
+                </svg>
+                <img src="assets/images/teaser-wildlife.jpg"
+                     alt="Älg i skogsbrynet i skymningen i Östergötland"
+                     class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                     loading="lazy"
+                     onerror="this.remove()">
+              </div>
+            </div>
+            <div class="mt-6">
+              <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/65">Aktiviteter &amp; omgivning</p>
+              <h3 class="mt-4 font-display text-[clamp(1.4rem,1.05rem_+_1.6vw,1.9rem)] font-light leading-[1.15] text-forest-950 transition-colors duration-200 group-hover:text-accent">
+                När skogen <em class="font-normal italic">vaknar</em>.
+              </h3>
+              <p class="mt-4 font-body text-sm leading-relaxed text-forest-950/65">
+                Viltsafari i skymningen, vinter på naturisen och Östergötlands vackraste utflyktsmål — från öcaféet till skärgården.
+              </p>
+              <span class="editorial-link mt-6 inline-block font-body text-sm font-semibold tracking-[0.06em] uppercase text-accent">
+                Upptäck aktiviteterna
+              </span>
+            </div>
+          </a>
+        </div>
 
       </div>
     </section>
@@ -398,19 +412,19 @@
       <div class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-forest-950/10 px-5 sm:px-8 lg:grid-cols-4">
         <div class="px-6 py-14 text-center" data-animate>
           <p class="font-display text-5xl font-light text-forest-950 sm:text-6xl">500<span class="text-2xl align-top">m</span></p>
-          <p class="mt-3 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/50">från huset till vattnet</p>
+          <p class="mt-3 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">från huset till vattnet</p>
         </div>
         <div class="px-6 py-14 text-center" data-animate>
           <p class="font-display text-5xl font-light text-forest-950 sm:text-6xl">3</p>
-          <p class="mt-3 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/50">egna fiskebåtar</p>
+          <p class="mt-3 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">egna fiskebåtar</p>
         </div>
         <div class="px-6 py-14 text-center" data-animate>
           <p class="font-display text-5xl font-light text-forest-950 sm:text-6xl">100<span class="text-2xl align-top">%</span></p>
-          <p class="mt-3 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/50">fasta priser</p>
+          <p class="mt-3 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">fasta priser</p>
         </div>
         <div class="px-6 py-14 text-center" data-animate>
           <p class="font-display text-5xl font-light text-forest-950 sm:text-6xl">60</p>
-          <p class="mt-3 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/50">platser i allhuset för grupper</p>
+          <p class="mt-3 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">platser i allhuset för grupper</p>
         </div>
       </div>
     </section>
@@ -421,12 +435,12 @@
         <div class="grid grid-cols-1 gap-16 lg:grid-cols-12">
 
           <div class="lg:col-span-5" data-animate>
-            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/50">Därför Björkfors</p>
+            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/65">Därför Björkfors</p>
             <h2 class="mt-6 font-display text-[clamp(1.875rem,1.3rem_+_3vw,3rem)] font-light leading-[1.15] text-forest-950">
               Vi är värdar av <em class="font-normal italic">passion</em>.
             </h2>
             <p class="mt-8 max-w-md font-body text-lg leading-relaxed text-forest-950/65">
-              Vi har förverkligat en livsdröm med vårt Bed &amp; Breakfast och ser fram emot att välkomna er året runt och skapa oförglömliga stunder i en av Sveriges vackraste regioner. Björkfors och de omgivande sjöarna Björkern och Åsunden erbjuder upplevelser för familjer, friluftsentusiaster, vattensportare och fiskevänner — här finns inget som saknas.
+              Vi har förverkligat en livsdröm med vårt Bed &amp; Breakfast och ser fram emot att välkomna er året runt och skapa oförglömliga stunder i en av Sveriges vackraste regioner. Björkfors och de omgivande sjöarna Björkern och Åsunden erbjuder upplevelser för familjer, friluftsentusiaster, vattensportare och fiskevänner. Här finns inget som saknas.
             </p>
 
             <!-- Über uns: Betreiberfoto + Text (Foto & finaler Text folgen vom Kunden) -->
@@ -437,7 +451,7 @@
                      alt="Värdarna på Björkfors Outdoor Adventures"
                      class="aspect-[4/3] w-full object-cover" loading="lazy" onerror="this.remove()">
               </div>
-              <figcaption class="mt-4 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/50">
+              <figcaption class="mt-4 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">
                 Era värdar i Björkfors
               </figcaption>
             </figure>
@@ -468,7 +482,7 @@
                 <div class="col-span-10">
                   <h3 class="font-display text-2xl font-normal text-forest-950 sm:text-3xl">Rättvisa priser</h3>
                   <p class="mt-3 max-w-lg font-body leading-relaxed text-forest-950/65">
-                    Vi utformar våra priser transparent och rättvist och möjliggör vid individuella förfrågningar — till exempel för gruppresor eller längre vistelser — helhetspaket efter överenskommelse.
+                    Vi utformar våra priser transparent och rättvist och möjliggör vid individuella förfrågningar, till exempel för gruppresor eller längre vistelser, helhetspaket efter överenskommelse.
                   </p>
                 </div>
               </li>
@@ -484,7 +498,7 @@
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="flex flex-wrap items-end justify-between gap-8" data-animate>
           <div>
-            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/50">Recensioner på Google &amp; Tripadvisor</p>
+            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/65">Recensioner på Google &amp; Tripadvisor</p>
             <h2 class="mt-6 font-display text-[clamp(1.875rem,1.3rem_+_3vw,3rem)] font-light leading-[1.15] text-forest-950">
               Vad gäster <em class="font-normal italic">berättar</em>.
             </h2>
@@ -521,7 +535,7 @@
             <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
               <p>”Lugn och fridfull miljö. Fantastiskt rent, utmärkta faciliteter och underbara sängar i vårt familjerum. Bra frukost med allt man kan önska sig — och framför allt ett otroligt trevligt värdpar. Jag kommer gärna tillbaka!”</p>
             </blockquote>
-            <figcaption class="mt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/45">Pa B — juli 2025 · Tripadvisor</figcaption>
+            <figcaption class="mt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Pa B — juli 2025 · Tripadvisor</figcaption>
           </figure>
 
           <figure class="review-card w-[88%] shrink-0 border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
@@ -535,7 +549,7 @@
             <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
               <p>”Vänliga, flerspråkiga värdar i vacker omgivning. Vi fick fritt använda det stora köket, och alldeles i närheten ligger många sjöar — för bad, paddling och mer.”</p>
             </blockquote>
-            <figcaption class="mt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/45">Tjerk V — januari 2017 · Tripadvisor</figcaption>
+            <figcaption class="mt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Tjerk V — januari 2017 · Tripadvisor</figcaption>
           </figure>
 
           <figure class="review-card w-[88%] shrink-0 border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
@@ -549,7 +563,7 @@
             <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
               <p>”Vi hyrde kanoter för en flerdagarstur på Åsunden. Sjön är verkligen vacker — vi hade en fantastisk tid med paddling och camping på en av de många öarna.”</p>
             </blockquote>
-            <figcaption class="mt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/45">Frank — juni 2016 · Tripadvisor</figcaption>
+            <figcaption class="mt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Frank — juni 2016 · Tripadvisor</figcaption>
           </figure>
 
           <figure class="review-card w-[88%] shrink-0 border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
@@ -563,7 +577,7 @@
             <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
               <p>”Boendet ligger underbart och har allt man behöver. Kajakerna var helt nya och vår tur kunde inte ha varit bättre. Letar du efter en perfekt startpunkt för en kajaktur: varmt rekommenderat.”</p>
             </blockquote>
-            <figcaption class="mt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/45">Saskia S — juli 2015 · Tripadvisor</figcaption>
+            <figcaption class="mt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Saskia S — juli 2015 · Tripadvisor</figcaption>
           </figure>
 
         </div>
@@ -603,7 +617,7 @@
           <img src="assets/images/logo-bjorkfors.png" alt="Björkfors Outdoor-Adventures — Bed &amp; Breakfast" class="h-12 w-auto">
         </span>
         <p class="mt-6 max-w-xs font-body text-sm leading-relaxed">
-          Privata fiske- och naturupplevelser för små grupper — mitt i den svenska naturen.
+          Privata fiske- och naturupplevelser för små grupper, mitt i den svenska naturen.
         </p>
       </div>
       <nav aria-label="Sidfotsnavigation">

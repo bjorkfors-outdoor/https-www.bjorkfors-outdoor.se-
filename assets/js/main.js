@@ -5,10 +5,27 @@ const iconOpen = document.getElementById('icon-menu-open');
 const iconClose = document.getElementById('icon-menu-close');
 
 if (menuButton && menuPanel) {
+  let menuCloseTimer = null;
+  const openMobileMenu = () => {
+    clearTimeout(menuCloseTimer);
+    menuPanel.classList.remove('hidden', 'is-closing');
+    void menuPanel.offsetWidth; // reflow, damit die Transition ab dem Startzustand greift
+    menuPanel.classList.add('is-open');
+  };
+  const closeMobileMenu = () => {
+    if (menuPanel.classList.contains('hidden')) return;
+    menuPanel.classList.remove('is-open');
+    menuPanel.classList.add('is-closing');
+    clearTimeout(menuCloseTimer);
+    menuCloseTimer = setTimeout(() => {
+      menuPanel.classList.add('hidden');
+      menuPanel.classList.remove('is-closing');
+    }, 200);
+  };
   menuButton.addEventListener('click', () => {
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
     menuButton.setAttribute('aria-expanded', String(!isOpen));
-    menuPanel.classList.toggle('hidden');
+    isOpen ? closeMobileMenu() : openMobileMenu();
     iconOpen.classList.toggle('hidden');
     iconClose.classList.toggle('hidden');
     menuButton.setAttribute('aria-label', isOpen ? 'Hauptmenü öffnen' : 'Hauptmenü schließen');
@@ -20,22 +37,36 @@ const langButton = document.getElementById('lang-button');
 const langMenu = document.getElementById('lang-menu');
 
 if (langButton && langMenu) {
+  let langCloseTimer = null;
+  const openLangMenu = () => {
+    clearTimeout(langCloseTimer);
+    langMenu.classList.remove('hidden', 'is-closing');
+    void langMenu.offsetWidth; // reflow, damit die Transition ab dem Startzustand greift
+    langMenu.classList.add('is-open');
+    langButton.setAttribute('aria-expanded', 'true');
+  };
+  const closeLangMenu = () => {
+    if (langMenu.classList.contains('hidden')) return;
+    langMenu.classList.remove('is-open');
+    langMenu.classList.add('is-closing');
+    langButton.setAttribute('aria-expanded', 'false');
+    clearTimeout(langCloseTimer);
+    langCloseTimer = setTimeout(() => {
+      langMenu.classList.add('hidden');
+      langMenu.classList.remove('is-closing');
+    }, 120);
+  };
   langButton.addEventListener('click', (e) => {
     e.stopPropagation();
     const isOpen = langButton.getAttribute('aria-expanded') === 'true';
-    langButton.setAttribute('aria-expanded', String(!isOpen));
-    langMenu.classList.toggle('hidden');
+    isOpen ? closeLangMenu() : openLangMenu();
   });
   document.addEventListener('click', () => {
-    if (langButton.getAttribute('aria-expanded') === 'true') {
-      langButton.setAttribute('aria-expanded', 'false');
-      langMenu.classList.add('hidden');
-    }
+    if (langButton.getAttribute('aria-expanded') === 'true') closeLangMenu();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && langButton.getAttribute('aria-expanded') === 'true') {
-      langButton.setAttribute('aria-expanded', 'false');
-      langMenu.classList.add('hidden');
+      closeLangMenu();
       langButton.focus();
     }
   });

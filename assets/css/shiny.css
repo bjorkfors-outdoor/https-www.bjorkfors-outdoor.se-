@@ -32,6 +32,9 @@
   border-radius: 9999px;
   opacity: 0;
   background: linear-gradient(to right, rgba(255, 255, 255, 0.05), rgba(255, 205, 195, 0.35), rgba(255, 255, 255, 0.05));
+  /* Rotes Aufleuchten: als statischer box-shadow-Wert hier hinterlegt und nur per opacity
+     eingeblendet, damit beim Hover ausschliesslich transform/opacity animiert werden (GPU-Compositing) */
+  box-shadow: 0 0 22px rgba(166, 42, 36, 0.55), 0 0 44px rgba(166, 42, 36, 0.28);
   transition: opacity 0.3s ease;
   z-index: 1;
 }
@@ -40,8 +43,6 @@
 @media (hover: hover) and (pointer: fine) {
   .btn-shiny:hover {
     transform: scale(1.03);
-    /* Rotes Aufleuchten */
-    box-shadow: 0 0 22px rgba(166, 42, 36, 0.55), 0 0 44px rgba(166, 42, 36, 0.28);
   }
   .btn-shiny:hover::after { opacity: 1; }
 }
