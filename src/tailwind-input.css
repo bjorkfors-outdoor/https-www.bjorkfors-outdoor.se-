@@ -1,2 +1,12 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @config "../tailwind.config.js";
+
+/* Quellen explizit setzen: sonst durchsucht Tailwind v4 zusaetzlich automatisch
+   den gesamten Projektordner und sammelt Klassen aus lokalen, nicht getrackten
+   Ordnern (.claude/, .agents/, .codex/) ein. Der lokale Build wuerde dadurch
+   groesser ausfallen als der im CI. */
+@source "../*.html";
+@source "../de/*.html";
+@source "../en/*.html";
+@source "../nl/*.html";
+@source "../assets/js/*.js";

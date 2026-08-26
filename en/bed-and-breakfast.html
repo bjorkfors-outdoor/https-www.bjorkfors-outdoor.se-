@@ -243,13 +243,13 @@
           </div>
         </div>
         <div class="lg:col-span-7">
-          <!-- Interior slideshow: changes every 3 s, controllable via arrows/swipe. TODO: replace Unsplash placeholders with customer photos of the interior -->
-          <div class="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-forest-800 shadow-sm" data-slideshow data-slideshow-root data-dot-label="Show image {n} of {total}" aria-label="Glimpses of our rooms">
-            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide is-active" onerror="this.remove()">
-            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
-            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
-            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
-            <img src="https://images.unsplash.com/photo-1556020685-ae41abfc9365?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
+          <!-- House slideshow: changes every 3 s, controllable via arrows/swipe.
+               OPEN: interior photos are missing from the client delivery — once the rooms,
+               guest kitchen and fireplace room have been shot, they belong here. -->
+          <div class="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-forest-800 shadow-sm" data-slideshow data-slideshow-root data-dot-label="Show image {n} of {total}" aria-label="Our house in Björkfors">
+            <picture><source srcset="../assets/images/haus-haupthaus.webp" type="image/webp"><img src="../assets/images/haus-haupthaus.jpg" alt="" class="fade-slide is-active" onerror="this.remove()"></picture>
+            <picture><source srcset="../assets/images/haus-allhus-sommer.webp" type="image/webp"><img src="../assets/images/haus-allhus-sommer.jpg" alt="" class="fade-slide" loading="lazy" onerror="this.remove()"></picture>
+            <picture><source srcset="../assets/images/haus-flagge.webp" type="image/webp"><img src="../assets/images/haus-flagge.jpg" alt="" class="fade-slide" loading="lazy" onerror="this.remove()"></picture>
 
             <button type="button" data-slide-prev aria-label="Previous image"
                     class="absolute left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-forest-950/30 text-cream opacity-0 backdrop-blur-sm transition-opacity duration-200 hover:bg-forest-950/50 focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-cream group-hover:opacity-100 md:inline-flex">
@@ -261,7 +261,7 @@
             </button>
             <div data-slide-dots class="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2"></div>
           </div>
-          <p class="mt-4 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/50">Glimpses — rooms, shared kitchen &amp; common areas</p>
+          <p class="mt-4 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/50">Our house — main building, Allhus &amp; Swedish garden</p>
         </div>
       </div>
     </section>

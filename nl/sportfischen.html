@@ -245,16 +245,16 @@
 
     <!-- ============ HERO ============ -->
     <section class="group relative isolate flex min-h-[62vh] max-h-[680px] items-end overflow-hidden" aria-label="Sportvissen bij Björkfors" data-slideshow-root data-dot-label="Afbeelding {n} van {total} weergeven">
-      <!-- Hero-slideshow: wisselt elke 3 s, handmatig te bedienen via pijlen/swipe. TODO: Unsplash-plaatshouders (beelden 2–5) vervangen door klantfoto's -->
+      <!-- Hero-slideshow: wisselt elke 3 s, handmatig te bedienen via pijlen/swipe. -->
       <div class="absolute inset-0 -z-10" data-slideshow aria-hidden="true">
-        <img src="https://images.unsplash.com/photo-1596796571148-77b6e70dd6b6?q=80&w=1920&auto=format&fit=crop"
+        <picture><source srcset="../assets/images/hero-angeln-boot.webp" type="image/webp"><img src="../assets/images/hero-angeln-boot.jpg"
              alt=""
              class="fade-slide is-active"
              fetchpriority="high"
-             onerror="this.remove()">
-        <img src="https://images.unsplash.com/photo-1587821684250-a7ececf4bf78?q=80&w=1920&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
-        <img src="https://images.unsplash.com/photo-1711483668304-90fac5c665cb?q=80&w=1920&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
-        <img src="https://images.unsplash.com/photo-1783393035189-b2a0cbfd5379?q=80&w=1920&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
+             onerror="this.remove()"></picture>
+        <picture><source srcset="../assets/images/hero-angeln-see.webp" type="image/webp"><img src="../assets/images/hero-angeln-see.jpg" alt="" class="fade-slide" loading="lazy" onerror="this.remove()"></picture>
+        <picture><source srcset="../assets/images/hero-angeln-wurf.webp" type="image/webp"><img src="../assets/images/hero-angeln-wurf.jpg" alt="" class="fade-slide" loading="lazy" onerror="this.remove()"></picture>
+        <picture><source srcset="../assets/images/hero-angeln-ufer.webp" type="image/webp"><img src="../assets/images/hero-angeln-ufer.jpg" alt="" class="fade-slide" loading="lazy" onerror="this.remove()"></picture>
       </div>
 
       <!-- Slideshow-besturing: pijlen (alleen zichtbaar bij hover/focus) + puntjes -->
@@ -470,11 +470,11 @@
             <svg class="absolute inset-x-0 bottom-0 h-1/2 w-full opacity-50" preserveAspectRatio="none" viewBox="0 0 400 200" aria-hidden="true">
               <path fill="#0F2417" d="M0 200V120l20-14 16 22 20-36 18 28 14-18 22 32 20-46 20 34 16-22 22 38 18-30 20 42 22-52 20 38 16-24 22 34 20-42 18 30 16-20 22 40 18-34 20 44V200Z"/>
             </svg>
-            <img src="../assets/images/paket-angeln.jpg"
-                 alt="Visgroep ’s avonds bij de vuurplaats van de B&B na een dag op het water"
+            <picture><source srcset="../assets/images/paket-angeln.webp" type="image/webp"><img src="../assets/images/paket-angeln.jpg"
+                 alt="Twee gasten aan boord van de Björkfors Predator op weg naar de visstek"
                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                  loading="lazy"
-                 onerror="this.remove()">
+                 onerror="this.remove()"></picture>
           </div>
         </div>
       </div>

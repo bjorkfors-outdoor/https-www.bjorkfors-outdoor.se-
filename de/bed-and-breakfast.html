@@ -243,13 +243,13 @@
           </div>
         </div>
         <div class="lg:col-span-7">
-          <!-- Innenraum-Slideshow: wechselt alle 3 s, per Pfeil/Wisch manuell steuerbar. TODO: Unsplash-Platzhalter durch Kundenfotos der Innenräume ersetzen -->
-          <div class="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-forest-800 shadow-sm" data-slideshow data-slideshow-root data-dot-label="Bild {n} von {total} anzeigen" aria-label="Einblicke in unsere Räume">
-            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide is-active" onerror="this.remove()">
-            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
-            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
-            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
-            <img src="https://images.unsplash.com/photo-1556020685-ae41abfc9365?q=80&w=1200&auto=format&fit=crop" alt="" class="fade-slide" loading="lazy" onerror="this.remove()">
+          <!-- Haus-Slideshow: wechselt alle 3 s, per Pfeil/Wisch manuell steuerbar.
+               OFFEN: Innenraumfotos fehlen in der Kundenlieferung — sobald Zimmer, Gästeküche
+               und Kaminzimmer fotografiert sind, gehören sie hierher. -->
+          <div class="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-forest-800 shadow-sm" data-slideshow data-slideshow-root data-dot-label="Bild {n} von {total} anzeigen" aria-label="Unser Haus in Björkfors">
+            <picture><source srcset="../assets/images/haus-haupthaus.webp" type="image/webp"><img src="../assets/images/haus-haupthaus.jpg" alt="" class="fade-slide is-active" onerror="this.remove()"></picture>
+            <picture><source srcset="../assets/images/haus-allhus-sommer.webp" type="image/webp"><img src="../assets/images/haus-allhus-sommer.jpg" alt="" class="fade-slide" loading="lazy" onerror="this.remove()"></picture>
+            <picture><source srcset="../assets/images/haus-flagge.webp" type="image/webp"><img src="../assets/images/haus-flagge.jpg" alt="" class="fade-slide" loading="lazy" onerror="this.remove()"></picture>
 
             <button type="button" data-slide-prev aria-label="Vorheriges Bild"
                     class="absolute hidden md:inline-flex left-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-forest-950/30 text-cream opacity-0 backdrop-blur-sm transition-opacity duration-200 hover:bg-forest-950/50 focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-cream group-hover:opacity-100">
@@ -261,7 +261,7 @@
             </button>
             <div data-slide-dots class="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2"></div>
           </div>
-          <p class="mt-4 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/50">Einblicke — Zimmer, Gemeinschaftsküche &amp; Gemeinschaftsräume</p>
+          <p class="mt-4 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/50">Unser Haus — Hauptgebäude, Allhus &amp; Schwedengarten</p>
         </div>
       </div>
     </section>
