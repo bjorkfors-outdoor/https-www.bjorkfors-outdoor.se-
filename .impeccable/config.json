@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(.2, .9, .3, 1.4)",
+        "createdAt": "2026-08-06T09:26:01.051Z",
+        "reason": "Belohnungsmomente der Schreibwerkstatt (Sticker-Pop, Sterne) — vom Kunden bestaetigt"
+      }
+    ]
+  }
+}
