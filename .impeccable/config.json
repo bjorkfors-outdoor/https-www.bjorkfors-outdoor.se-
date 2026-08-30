@@ -8,6 +8,18 @@
         "value": "cubic-bezier(.2, .9, .3, 1.4)",
         "createdAt": "2026-08-06T09:26:01.051Z",
         "reason": "Belohnungsmomente der Schreibwerkstatt (Sticker-Pop, Sterne) — vom Kunden bestaetigt"
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-08-30T16:48:23.749Z",
+        "reason": "Schrift der Bjoerkfors-Seite (Fraunces + Inter sind das Designsystem des Projekts)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-08-30T16:48:23.790Z",
+        "reason": "Schrift der Bjoerkfors-Seite (Fraunces + Inter sind das Designsystem des Projekts)"
       }
     ]
   }
