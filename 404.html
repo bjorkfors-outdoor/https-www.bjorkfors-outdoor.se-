@@ -102,6 +102,22 @@
   </nav>
 
   <script>
+    // Adressen der alten WordPress-Seite, die Google noch im Index hat. Als Datei
+    // lassen sie sich nicht ablegen (.php), deshalb faengt die 404-Seite sie ab.
+    (function () {
+      var umgezogen = {
+        '/index.php':        '/nl/',
+        '/de/index.php':     '/de/',
+        '/en_us/index.php':  '/en/',
+        '/sv/index.php':     '/',
+        '/xmlrpc.php':       '/'
+      };
+      var ziel = umgezogen[location.pathname.replace(/\/+$/, '') || '/'] || umgezogen[location.pathname];
+      if (ziel) location.replace(ziel);
+    })();
+  </script>
+
+  <script>
     // Auf der GitHub-Pages-Vorschau liegt die Seite unter /<repo>/ statt an der Domain-Wurzel.
     (function () {
       if (!location.hostname.endsWith('github.io')) return;
