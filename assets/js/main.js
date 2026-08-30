@@ -3,16 +3,35 @@ const menuButton = document.getElementById('mobile-menu-button');
 const menuPanel = document.getElementById('mobile-menu');
 const iconOpen = document.getElementById('icon-menu-open');
 const iconClose = document.getElementById('icon-menu-close');
+const langButton = document.getElementById('lang-button');
+const langMenu = document.getElementById('lang-menu');
+
+// Beide Klappmenues haengen in derselben Kopfzeile und wuerden sich sonst
+// ueberlagern. Sie schliessen sich deshalb gegenseitig: wer eines oeffnet,
+// meint nie das andere.
+let closeMobileMenu = () => {};
+let closeLangMenu = () => {};
 
 if (menuButton && menuPanel) {
   let menuCloseTimer = null;
+
+  const setMenuState = (open) => {
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Hauptmenü schließen' : 'Hauptmenü öffnen');
+    if (iconOpen) iconOpen.classList.toggle('hidden', open);
+    if (iconClose) iconClose.classList.toggle('hidden', !open);
+  };
+
   const openMobileMenu = () => {
+    closeLangMenu();
     clearTimeout(menuCloseTimer);
     menuPanel.classList.remove('hidden', 'is-closing');
     void menuPanel.offsetWidth; // reflow, damit die Transition ab dem Startzustand greift
     menuPanel.classList.add('is-open');
+    setMenuState(true);
   };
-  const closeMobileMenu = () => {
+
+  closeMobileMenu = () => {
     if (menuPanel.classList.contains('hidden')) return;
     menuPanel.classList.remove('is-open');
     menuPanel.classList.add('is-closing');
@@ -21,31 +40,29 @@ if (menuButton && menuPanel) {
       menuPanel.classList.add('hidden');
       menuPanel.classList.remove('is-closing');
     }, 200);
+    setMenuState(false);
   };
+
   menuButton.addEventListener('click', () => {
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!isOpen));
     isOpen ? closeMobileMenu() : openMobileMenu();
-    iconOpen.classList.toggle('hidden');
-    iconClose.classList.toggle('hidden');
-    menuButton.setAttribute('aria-label', isOpen ? 'Hauptmenü öffnen' : 'Hauptmenü schließen');
   });
 }
 
 // ===== Language dropdown =====
-const langButton = document.getElementById('lang-button');
-const langMenu = document.getElementById('lang-menu');
-
 if (langButton && langMenu) {
   let langCloseTimer = null;
+
   const openLangMenu = () => {
+    closeMobileMenu();
     clearTimeout(langCloseTimer);
     langMenu.classList.remove('hidden', 'is-closing');
     void langMenu.offsetWidth; // reflow, damit die Transition ab dem Startzustand greift
     langMenu.classList.add('is-open');
     langButton.setAttribute('aria-expanded', 'true');
   };
-  const closeLangMenu = () => {
+
+  closeLangMenu = () => {
     if (langMenu.classList.contains('hidden')) return;
     langMenu.classList.remove('is-open');
     langMenu.classList.add('is-closing');
@@ -56,6 +73,7 @@ if (langButton && langMenu) {
       langMenu.classList.remove('is-closing');
     }, 120);
   };
+
   langButton.addEventListener('click', (e) => {
     e.stopPropagation();
     const isOpen = langButton.getAttribute('aria-expanded') === 'true';
@@ -176,24 +194,29 @@ document.querySelectorAll('[data-slideshow-root]').forEach((root) => {
 
   if (dotsWrap) {
     slides.forEach((_, idx) => {
+      // Tippflaeche und sichtbarer Punkt sind getrennt: der Punkt bleibt 6px klein,
+      // die Schaltflaeche darum herum ist 44px hoch und damit auf dem Handy treffbar.
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.setAttribute('aria-label', dotLabel.replace('{n}', idx + 1).replace('{total}', slides.length));
-      dot.className = 'h-1.5 w-1.5 rounded-full bg-cream/50 transition-all duration-200 hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-cream';
+      dot.className = 'group grid h-11 w-5 place-items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cream';
+      const kern = document.createElement('span');
+      // Breite kommt aus dem Stylesheet ueber aria-current, siehe src/tailwind-input.css
+      kern.className = 'block h-1.5 rounded-full bg-cream/50 group-hover:bg-cream';
+      dot.appendChild(kern);
       dot.addEventListener('click', () => goTo(idx));
       dotsWrap.appendChild(dot);
-      dots.push(dot);
+      dots.push({ btn: dot, kern });
     });
   }
 
   const render = () => {
     slides.forEach((s, idx) => s.classList.toggle('is-active', idx === i));
-    dots.forEach((d, idx) => {
+    dots.forEach(({ btn, kern }, idx) => {
       const active = idx === i;
-      d.classList.toggle('bg-cream', active);
-      d.classList.toggle('w-4', active);
-      d.classList.toggle('bg-cream/50', !active);
-      d.setAttribute('aria-current', active ? 'true' : 'false');
+      kern.classList.toggle('bg-cream', active);
+      kern.classList.toggle('bg-cream/50', !active);
+      btn.setAttribute('aria-current', active ? 'true' : 'false');
     });
   };
 
