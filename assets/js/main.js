@@ -102,17 +102,49 @@ const reviewPrev = document.getElementById('review-prev');
 const reviewNext = document.getElementById('review-next');
 
 if (reviewTrack && reviewPrev && reviewNext) {
-  const scrollByCard = (direction) => {
-    const card = reviewTrack.querySelector('.review-card');
-    if (!card) return;
-    const gap = 24; // matches gap-6
-    reviewTrack.scrollBy({
-      left: direction * (card.offsetWidth + gap),
-      behavior: 'smooth',
+  const cards = () => Array.from(reviewTrack.querySelectorAll('.review-card'));
+
+  // Karte, die dem linken Rand des Sichtfensters am naechsten liegt
+  const currentIndex = () => {
+    const list = cards();
+    let best = 0;
+    let bestDistance = Infinity;
+    list.forEach((card, i) => {
+      const distance = Math.abs(card.offsetLeft - reviewTrack.scrollLeft);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = i;
+      }
     });
+    return best;
   };
+
+  const scrollByCard = (direction) => {
+    const list = cards();
+    if (!list.length) return;
+    const index = Math.min(list.length - 1, Math.max(0, currentIndex() + direction));
+    // Ziel ist die Kartenposition selbst statt einer berechneten Breite - so
+    // landet der Track immer exakt auf einem Snap-Punkt. Am rechten Ende auf die
+    // maximale Scrollposition begrenzen, damit der Pfeil dort sauber ausgraut.
+    const maxScroll = reviewTrack.scrollWidth - reviewTrack.clientWidth;
+    reviewTrack.scrollTo({ left: Math.min(list[index].offsetLeft, maxScroll), behavior: 'smooth' });
+  };
+
+  // Pfeile ausgrauen, sobald Anfang bzw. Ende erreicht ist
+  const syncArrows = () => {
+    const atStart = reviewTrack.scrollLeft <= 1;
+    const atEnd = reviewTrack.scrollLeft >= reviewTrack.scrollWidth - reviewTrack.clientWidth - 1;
+    reviewPrev.disabled = atStart;
+    reviewNext.disabled = atEnd;
+    reviewPrev.classList.toggle('opacity-30', atStart);
+    reviewNext.classList.toggle('opacity-30', atEnd);
+  };
+
   reviewPrev.addEventListener('click', () => scrollByCard(-1));
   reviewNext.addEventListener('click', () => scrollByCard(1));
+  reviewTrack.addEventListener('scroll', syncArrows, { passive: true });
+  window.addEventListener('resize', syncArrows);
+  syncArrows();
 }
 
 // ===== Header elevation on scroll =====

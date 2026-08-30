@@ -45,7 +45,7 @@
       scrollbar-width: none;
     }
     .review-track::-webkit-scrollbar { display: none; }
-    .review-card { scroll-snap-align: center; }
+    .review-card { scroll-snap-align: start; }
 
     #site-header { transition: box-shadow 0.3s ease; }
     #site-header.is-scrolled { box-shadow: 0 6px 24px rgba(15, 36, 23, 0.08); }
@@ -492,24 +492,122 @@
       </div>
     </section>
 
-    <!-- ============ TRIPADVISOR REVIEWS — editorial ============ -->
+    <!-- ============ GOOGLE- &amp; TRIPADVISOR-REZENSIONEN — editorial ============ -->
     <section class="border-t border-forest-950/10 bg-cream py-28 sm:py-36" aria-label="Reviews from our guests">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="flex flex-wrap items-end justify-between gap-8" data-animate>
           <div>
-            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/65">Review on Tripadvisor</p>
+            <p class="font-body text-xs font-medium uppercase tracking-[0.3em] text-forest-950/65">Reviews on Google &amp; Tripadvisor</p>
             <h2 class="mt-6 font-display text-[clamp(1.875rem,1.3rem_+_3vw,3rem)] font-light leading-[1.15] text-forest-950">
               What guests <em class="font-normal italic">say</em>.
             </h2>
           </div>
-          <!-- Arrows removed while only one review is on file. Once current Google
-               reviews from the present owners are in, they belong here again. -->
+          <div class="flex gap-3">
+            <button type="button" id="review-prev"
+                    class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-forest-950/20 text-forest-950 transition-colors duration-200 hover:border-forest-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    aria-label="Previous review">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+              </svg>
+            </button>
+            <button type="button" id="review-next"
+                    class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-forest-950/20 text-forest-950 transition-colors duration-200 hover:border-forest-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    aria-label="Next review">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <!-- Real Tripadvisor reviews (shortened) -->
-        <div id="review-track" class="review-track mt-16 flex snap-x gap-10 overflow-x-auto pb-4" data-animate>
+        <!-- Real Google and Tripadvisor reviews (translated and shortened) -->
+        <div id="review-track" class="review-track relative mt-16 flex snap-x gap-10 overflow-x-auto pb-4" data-animate>
 
-          <figure class="review-card w-[88%] shrink-0 border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
+          <figure class="review-card flex w-[88%] shrink-0 flex-col border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
+            <div class="flex gap-1 text-accent" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+            </div>
+            <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
+              <p>“Extremely positive. Clean, tidy, a nice welcome and fantastic dinner and breakfast. We ordered dinner in the evening — wow, the best we’ve eaten in a long time.”</p>
+            </blockquote>
+            <figcaption class="mt-auto pt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Susanne Stjernspetz — August 2026 · Google</figcaption>
+          </figure>
+
+          <figure class="review-card flex w-[88%] shrink-0 flex-col border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
+            <div class="flex gap-1 text-accent" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+            </div>
+            <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
+              <p>“Visited the b&amp;b for the second time in summer 2026 and had another wonderful experience with Ronald and Reina. When I arrived late in the evening there were deer eating the fallen pears in their garden. The hosts are extremely hospitable. The rooms are modernized and very clean, the food they serve is delicious and they went out of their way to accommodate my dietary restrictions.”</p>
+            </blockquote>
+            <figcaption class="mt-auto pt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">I K — August 2026 · Google</figcaption>
+          </figure>
+
+          <figure class="review-card flex w-[88%] shrink-0 flex-col border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
+            <div class="flex gap-1 text-accent" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+            </div>
+            <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
+              <p>“We were guests of Reina and Ronald for two days. They are the best hosts you could imagine — helpful and attentive. The house and grounds are laid out with great care. You can tell that Reina and Ronald put their whole heart into it.”</p>
+            </blockquote>
+            <figcaption class="mt-auto pt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Bernd Lohmeyer — July 2026 · Google</figcaption>
+          </figure>
+
+          <figure class="review-card flex w-[88%] shrink-0 flex-col border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
+            <div class="flex gap-1 text-accent" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+            </div>
+            <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
+              <p>“We made a canoe trip this summer and rented the canoes with Björkfors. It was amazing, everything went smoothly, the showers were clean and we even got invited for lunch. Absolutely amazing and I can only recommend them.”</p>
+            </blockquote>
+            <figcaption class="mt-auto pt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Sven Terhardt — 2025 · Google</figcaption>
+          </figure>
+
+          <figure class="review-card flex w-[88%] shrink-0 flex-col border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
+            <div class="flex gap-1 text-accent" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+            </div>
+            <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
+              <p>“We had two evenings at Reina and Ronald’s wonderful place. We felt so welcomed and well taken care of. Björkfors is a small quaint little town hung inbetween two lakes, perfect for swimming, fishing or any outdoor activity. We had ordered a keto dinner and they went all in and beyond to meet our needs. Highly recommend them!”</p>
+            </blockquote>
+            <figcaption class="mt-auto pt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">The Swedish Gardener — 2025 · Google</figcaption>
+          </figure>
+
+          <figure class="review-card flex w-[88%] shrink-0 flex-col border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
+            <div class="flex gap-1 text-accent" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+            </div>
+            <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
+              <p>“We stayed for a week in February and had a wonderful time! The owners were very friendly, and everything was taken care of down to the last detail. We’ll be back!”</p>
+            </blockquote>
+            <figcaption class="mt-auto pt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Robin Hogeveen — 2025 · Google</figcaption>
+          </figure>
+
+          <figure class="review-card flex w-[88%] shrink-0 flex-col border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
             <div class="flex gap-1 text-accent" aria-label="5 out of 5 stars">
               <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
               <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
@@ -520,7 +618,21 @@
             <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
               <p>“Quiet and peaceful environment. Fantastically clean, excellent facilities and wonderful beds in our family room. Good breakfast with everything you could wish for — and above all a super nice owner couple. I’d love to come back!”</p>
             </blockquote>
-            <figcaption class="mt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Pa B — July 2025 · Tripadvisor</figcaption>
+            <figcaption class="mt-auto pt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Pa B — July 2025 · Tripadvisor</figcaption>
+          </figure>
+
+          <figure class="review-card flex w-[88%] shrink-0 flex-col border-l border-forest-950/15 pl-8 sm:w-[46%] lg:w-[30%]">
+            <div class="flex gap-1 text-accent" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.42 4.4a1 1 0 00.95.68h4.62c.97 0 1.37 1.24.59 1.81l-3.74 2.72a1 1 0 00-.36 1.12l1.43 4.4c.3.92-.76 1.68-1.54 1.11l-3.73-2.72a1 1 0 00-1.18 0l-3.74 2.72c-.78.57-1.83-.19-1.53-1.1l1.42-4.4a1 1 0 00-.36-1.13L1.46 9.82c-.78-.57-.38-1.81.6-1.81h4.61a1 1 0 00.95-.69l1.43-4.4z"/></svg>
+            </div>
+            <blockquote class="mt-6 font-display text-xl font-light leading-relaxed text-forest-950/85">
+              <p>“Very friendly owners, a superbly equipped kitchen for self-caterers and, optionally, a generous breakfast. Kayaks can be rented right on site.”</p>
+            </blockquote>
+            <figcaption class="mt-auto pt-6 font-body text-xs font-medium uppercase tracking-[0.2em] text-forest-950/65">Dietmar Weinmann — 2024 · Google</figcaption>
           </figure>
 
         </div>
