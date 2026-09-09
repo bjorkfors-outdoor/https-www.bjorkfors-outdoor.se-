@@ -44,6 +44,7 @@ ausflug-gardsbutik|A7401077|1200
 ausflug-sportfischen|A7400614|1200
 ausflug-katthult|~/Desktop/Schweden 22/DSC03091.jpg|1200|0,2300,4473,3100
 ausflug-wildsafari|~/Desktop/Schweden 22/DSC03081.jpg|1200|0,1200,4432,3100
+ausflug-schaeren|~/Downloads/wetransfer_a7406729-jpg_2026-09-02_1937/A7406914.ARW|1200|0,1400,7008,3272
 "
 
 TMP="$(mktemp -d)"
@@ -58,6 +59,13 @@ echo "$MAPPING" | grep -v '^$' | while IFS='|' read -r name quelle breite aussch
     echo "  FEHLT: $original — uebersprungen" >&2
     continue
   fi
+
+  # Sony-RAW (.ARW) kann nur sips lesen: erst in ein volles JPEG wandeln
+  case "$original" in
+    *.ARW|*.arw)
+      sips -s format jpeg -s formatOptions 95 "$original" --out "$TMP/$name-raw.jpg" >/dev/null
+      original="$TMP/$name-raw.jpg" ;;
+  esac
 
   # Optionaler Ausschnitt: erst zuschneiden, dann wie gehabt weiterverarbeiten
   if [ -n "${ausschnitt:-}" ]; then
