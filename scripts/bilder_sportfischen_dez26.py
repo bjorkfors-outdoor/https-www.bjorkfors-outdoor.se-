@@ -56,14 +56,14 @@ T = {
          "Visser met grote snoek in de boot", "Gast met grote snoekbaars", "Visser met baars in de boot", "Visser met snoek in de boot bij avondlicht"]),
 }
 FAENGE = ["faenge-hecht-sonne", "faenge-zander-see", "faenge-hecht-boot", "faenge-barsch-ufer",
-          "faenge-hecht-gross", "faenge-zander", "faenge-barsch-muetze", "faenge-hecht-abend"]
+          "faenge-hecht-kapital", "faenge-zander", "faenge-barsch-muetze", "faenge-hecht-abend"]
 MARK = "<!-- NEU-DEZ26 -->"
 IMG = 'class="{asp} h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]" loading="lazy"'
 
 
 def bild(p, name, alt, w, h, asp):
     return (f'<picture><source srcset="{p}assets/images/{name}.webp" type="image/webp">'
-            f'<img src="{p}assets/images/{name}.jpg" alt="{alt}" width="{w}" height="{h}" {IMG.format(asp=asp)}></picture>')
+            f'<img src="{p}assets/images/{name}.jpg" data-gross="{p}assets/images/{name}-gross.webp" alt="{alt}" width="{w}" height="{h}" {IMG.format(asp=asp)}></picture>')
 
 
 def kopf(eye, h2, p):

@@ -10,7 +10,7 @@ BILDER = {  # name: (datei, breite, verhaeltnis, mx, my)
  "faenge-zander-see":    ("IMG-20250506-WA0005.jpg", 900, 4/5, .50, .5),
  "faenge-hecht-boot":    ("IMG-20250924-WA0045.jpg", 900, 4/5, .55, .5),
  "faenge-barsch-ufer":   ("IMG-20250813-WA0000.jpg", 900, 4/5, .50, .45),
- "faenge-hecht-gross":   ("201704704-IMG-20210217-WA0016.jpg", 900, 4/5, .45, .5),
+ "faenge-hecht-kapital":   ("201704704-IMG-20210217-WA0016.jpg", 900, 4/5, .45, .5),
  "faenge-zander":        ("1797624191-IMG-20210612-WA0003.jpg", 900, 4/5, .42, .5),
  "faenge-barsch-muetze": ("IMG-20250924-WA0010.jpg", 900, 4/5, .50, .45),
  "faenge-hecht-abend":   ("20260508_192153.jpg", 900, 4/5, .50, .5),
@@ -30,6 +30,9 @@ def schneide(im, r, mx, my):
     return im.crop((x, y, x + nw, y + nh))
 for name, (datei, breite, r, mx, my) in BILDER.items():
     im = ImageOps.exif_transpose(Image.open(QUELLE / datei)).convert("RGB")
+    if not name.startswith("hero-"):  # Großansicht für die Lightbox: ganzes Foto, ohne Zuschnitt
+        g = im.copy(); g.thumbnail((1800, 1800), Image.LANCZOS)
+        g.save(ZIEL / f"{name}-gross.webp", quality=80, method=6)
     im = schneide(im, r, mx, my); im = im.resize((breite, round(breite / r)), Image.LANCZOS)
     im.save(ZIEL / f"{name}.jpg", quality=82, optimize=True, progressive=True)   # ohne exif= -> keine Metadaten
     im.save(ZIEL / f"{name}.webp", quality=80, method=6)
